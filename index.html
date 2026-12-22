@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Taman Kejutan untuk Bunda</title>
+  <meta name="description" content="Buka perlahan ya Bunda, ada hadiah spesial di Hari Ibu ini." />
+  <meta name="theme-color" content="#FFF8F0" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ada Kejutan Kecil untuk Bunda" />
+  <meta property="og:description" content="Buka perlahan ya Bunda, ada hadiah spesial di Hari Ibu ini." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F0',
+            'cream-deep': '#F9EFE2',
+            'dusty-rose': '#E8A0BF',
+            'dusty-rose-dark': '#B85D84',
+            'sage-green': '#8FA98F',
+            'sage-dark': '#557055',
+            'soft-gold': '#D4AF37',
+            'gold-dark': '#A6831E',
+            'warm-ink': '#3B2F2F',
+            'warm-muted': '#6E5B58',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- canvas-confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <style>
+    :root {
+      --cream: #FFF8F0;
+      --dusty-rose: #E8A0BF;
+      --dusty-rose-dark: #B85D84;
+      --sage-green: #8FA98F;
+      --sage-dark: #557055;
+      --soft-gold: #D4AF37;
+      --warm-ink: #3B2F2F;
+      --warm-muted: #6E5B58;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--cream);
+      color: var(--warm-ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full viewport with iOS Safari dvh support */
+    .full-screen-act {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    /* Smooth fade transitions between acts */
+    .act-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .act-section.is-visible {
+      display: block;
+    }
+
+    .act-section.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphism warm cards */
+    .warm-glass {
+      background: rgba(255, 248, 240, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 12px 32px rgba(96, 62, 72, 0.12);
+    }
+
+    /* Shimmering CTA button */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #D4AF37 0%, #E2C15A 45%, #D88CAE 100%);
+      box-shadow: 0 10px 26px rgba(184, 93, 132, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmerSweep 2.8s ease-in-out infinite;
+    }
+
+    .btn-shimmer:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 145%; }
+    }
+
+    /* Floating card pop-in */
+    @keyframes cardFloatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-in {
+      animation: cardFloatIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle pulse ring for first-tap hint */
+    @keyframes softPulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.75;
+      }
+      70% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    .pulse-ring {
+      animation: softPulseRing 2.2s ease-out infinite;
+    }
+
+    /* Trophy glow & gentle float */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+    }
+
+    .animate-sparkle {
+      animation: sparkleTwinkle 2.4s ease-in-out infinite;
+    }
+
+    .animate-sparkle-delay {
+      animation: sparkleTwinkle 2.8s ease-in-out 0.9s infinite;
+    }
+
+    /* Jar wiggle animation on tap */
+    @keyframes jarWiggle {
+      0% { transform: rotate(0deg) scale(1); }
+      18% { transform: rotate(-7deg) scale(1.04); }
+      38% { transform: rotate(6.5deg) scale(1.05); }
+      56% { transform: rotate(-4.5deg) scale(1.03); }
+      74% { transform: rotate(3deg) scale(1.01); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .jar-wiggling {
+      animation: jarWiggle 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    /* Floating sparkle burst from jar */
+    @keyframes popSparkleUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 0px), var(--ty, -70px)) scale(1.25);
+      }
+    }
+
+    .jar-spark {
+      position: absolute;
+      pointer-events: none;
+      animation: popSparkleUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Modal transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Audio equalizer bars */
+    @keyframes barDance {
+      0%, 100% { height: 5px; }
+      50% { height: 14px; }
+    }
+
+    .audio-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: #B85D84;
+      height: 6px;
+      transition: height 0.2s ease;
+    }
+
+    .audio-playing .audio-bar:nth-child(1) {
+      animation: barDance 0.95s ease-in-out infinite;
+    }
+    .audio-playing .audio-bar:nth-child(2) {
+      animation: barDance 0.75s ease-in-out 0.2s infinite;
+    }
+    .audio-playing .audio-bar:nth-child(3) {
+      animation: barDance 1.05s ease-in-out 0.4s infinite;
+    }
+
+    /* Safe area spacing helpers */
+    .act-top-pad {
+      padding-top: calc(64px + env(safe-area-inset-top));
+    }
+
+    .safe-bottom {
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    /* Stationery subtle pattern for letter */
+    .stationery-paper {
+      background:
+        radial-gradient(circle at top right, rgba(232, 160, 191, 0.14), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(143, 169, 143, 0.14), transparent 55%),
+        #FFFDF9;
+    }
+
+    /* Quiz option button style */
+    .quiz-option {
+      transition: transform 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .quiz-option:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    /* Canvas touch behavior */
+    #gardenCanvas {
+      touch-action: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-cream text-warm-ink antialiased selection:bg-dusty-rose/30">
+
+  <!-- Local Background Music -->
+  <audio id="bgMusic" src="backsound.mp3" loop preload="auto"></audio>
+
+  <!-- =========================================================
+       FLOATING AUDIO TOGGLE BUTTON (Top-Right)
+       ========================================================= -->
+  <button
+    id="audioToggleBtn"
+    type="button"
+    aria-label="Nyalakan atau matikan musik lembut"
+    aria-pressed="false"
+    class="fixed z-50 right-3.5 sm:right-5 flex items-center gap-2 rounded-full px-3.5 py-2.5 warm-glass text-warm-ink shadow-md active:scale-95 transition-transform"
+    style="top: max(12px, env(safe-area-inset-top));"
+  >
+    <span id="audioIconMuted" class="flex items-center justify-center w-5 h-5 text-warm-muted">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </span>
+    <span id="audioIconPlaying" class="hidden items-end justify-center gap-[2.5px] w-5 h-4">
+      <span class="audio-bar"></span>
+      <span class="audio-bar"></span>
+      <span class="audio-bar"></span>
+    </span>
+    <span id="audioLabel" class="text-[13px] font-semibold tracking-wide text-warm-ink">Suara</span>
+  </button>
+
+  <!-- =========================================================
+       BABAK 1: TAMAN BUNGA MEKAR (Interactive Blooming Garden)
+       ========================================================= -->
+  <section id="act1" class="act-section is-visible is-active relative full-screen-act overflow-hidden">
+    <!-- Fullscreen Interactive Canvas -->
+    <canvas id="gardenCanvas" class="fixed inset-0 w-full h-full z-0" aria-label="Kanvas taman bunga interaktif"></canvas>
+
+    <!-- Top Header & Progress Overlay -->
+    <div class="relative z-10 pointer-events-none flex flex-col items-center text-center px-5 act-top-pad max-w-md mx-auto">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-cream/85 border border-soft-gold/35 px-3.5 py-1 text-[13px] font-semibold tracking-wider uppercase text-dusty-rose-dark shadow-sm mb-2.5">
+        <span aria-hidden="true">🌸</span> Taman Kejutan untuk Bunda
+      </span>
+
+      <h1 class="font-serif text-[26px] sm:text-[30px] font-semibold leading-snug text-warm-ink drop-shadow-[0_1px_8px_rgba(255,248,240,0.9)]">
+        Sentuh layar untuk menanam 5 bunga, Bunda
+      </h1>
+
+      <!-- Subtle Progress Pill -->
+      <div
+        id="gardenProgressPill"
+        class="mt-3 inline-flex items-center gap-2.5 rounded-full bg-cream/85 backdrop-blur-md border border-soft-gold/30 px-4 py-1.5 shadow-sm"
+      >
+        <div id="gardenProgressDots" class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-dusty-rose/30 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-dusty-rose/30 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-dusty-rose/30 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-dusty-rose/30 transition-all duration-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-dusty-rose/30 transition-all duration-300"></span>
+        </div>
+        <span id="gardenProgressText" class="text-[14px] font-semibold text-warm-ink">0 / 5 bunga mekar</span>
+      </div>
+    </div>
+
+    <!-- First-Tap Center Hint (fades away after first flower) -->
+    <div
+      id="gardenTapHint"
+      class="fixed inset-0 z-10 pointer-events-none flex items-center justify-center transition-opacity duration-500"
+    >
+      <div class="relative flex flex-col items-center">
+        <span class="pulse-ring absolute w-20 h-20 rounded-full border-2 border-soft-gold/70"></span>
+        <span class="w-14 h-14 rounded-full bg-cream/80 backdrop-blur-sm border border-dusty-rose/50 shadow-lg flex items-center justify-center text-2xl">
+          🌷
+        </span>
+        <span class="mt-2.5 rounded-full bg-cream/85 px-3.5 py-1 text-[14px] font-medium text-warm-ink shadow-sm">
+          Ketuk di mana saja
+        </span>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Message Card & Next CTA -->
+    <div
+      id="gardenBottomArea"
+      class="fixed left-0 right-0 bottom-0 z-20 pointer-events-none px-5 safe-bottom transition-all duration-300"
+    >
+      <div class="max-w-md mx-auto flex flex-col gap-3">
+        <!-- Floating Flower Message Card -->
+        <div
+          id="flowerMessageCard"
+          class="hidden pointer-events-auto warm-glass rounded-2xl px-5 py-4 text-center"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="flex items-center justify-center gap-2 mb-1.5">
+            <span class="h-[1px] w-6 bg-soft-gold/50"></span>
+            <span id="flowerMessageStep" class="text-[13px] font-semibold uppercase tracking-wider text-dusty-rose-dark">
+              Bunga 1 dari 5
+            </span>
+            <span class="h-[1px] w-6 bg-soft-gold/50"></span>
+          </div>
+          <p id="flowerMessageText" class="font-serif text-[19px] sm:text-[20px] leading-relaxed text-warm-ink font-medium"></p>
+        </div>
+
+        <!-- Shimmering Next Act Button (shown after 5th flower) -->
+        <button
+          id="toAct2Btn"
+          type="button"
+          class="hidden pointer-events-auto btn-shimmer w-full min-h-[56px] rounded-2xl px-6 py-3.5 text-white font-semibold text-[17px] tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Lanjut ke Kejutan Berikutnya →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BABAK 2: KUIS HANGAT & TROFI IBU TERBAIK
+       ========================================================= -->
+  <section
+    id="act2"
+    class="act-section relative full-screen-act bg-cream overflow-hidden"
+  >
+    <!-- Soft decorative background accents -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-dusty-rose/20 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-24 w-72 h-72 rounded-full bg-sage-green/20 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-soft-gold/15 blur-3xl"></div>
+    </div>
+
+    <div id="act2Container" class="relative z-10 max-w-lg mx-auto px-5 act-top-pad pb-28 min-h-[100dvh] flex flex-col justify-center">
+      <!-- SUB-VIEW 2A: Warm Quiz -->
+      <div id="quizView" class="w-full">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-dusty-rose/15 border border-dusty-rose/35 px-4 py-1 text-[13px] font-semibold uppercase tracking-wider text-dusty-rose-dark">
+            ✨ Kuis Hangat untuk Bunda
+          </span>
+          <p id="quizProgressLabel" class="mt-2.5 text-[15px] font-medium text-warm-muted">
+            Pertanyaan 1 dari 3
+          </p>
+          <!-- Progress bar -->
+          <div class="mt-2 w-36 h-1.5 bg-dusty-rose/20 rounded-full mx-auto overflow-hidden">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-dusty-rose to-soft-gold rounded-full transition-all duration-500" style="width: 33.33%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="quizCard" class="warm-glass rounded-3xl p-6 sm:p-7 shadow-lg">
+          <h2 id="quizQuestionText" class="font-serif text-[23px] sm:text-[26px] font-semibold leading-snug text-warm-ink text-center mb-6"></h2>
+
+          <!-- Answer Options -->
+          <div id="quizOptionsContainer" class="flex flex-col gap-3.5"></div>
+
+          <!-- Sweet Praise Feedback Box -->
+          <div
+            id="quizFeedbackBox"
+            class="hidden mt-5 rounded-2xl bg-gradient-to-br from-dusty-rose/15 to-soft-gold/15 border border-soft-gold/35 p-4 sm:p-5 text-center animate-card-in"
+            role="status"
+            aria-live="polite"
+          >
+            <p id="quizFeedbackText" class="text-[17px] leading-relaxed font-medium text-warm-ink"></p>
+            <button
+              id="quizNextBtn"
+              type="button"
+              class="mt-4 w-full min-h-[52px] rounded-xl bg-dusty-rose-dark hover:bg-[#a24d72] active:scale-[0.98] text-white font-semibold text-[17px] px-5 py-3 shadow-md transition-all cursor-pointer"
+            >
+              Lanjut →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2B: Trophy & Main Letter -->
+      <div id="trophyView" class="hidden w-full">
+        <div class="text-center mb-5 animate-card-in">
+          <!-- Animated Golden Trophy SVG -->
+          <div class="relative inline-flex items-center justify-center mb-3">
+            <!-- Soft radial golden glow -->
+            <div class="absolute w-40 h-40 rounded-full bg-soft-gold/25 blur-2xl"></div>
+
+            <!-- Floating Sparkles -->
+            <svg class="animate-sparkle absolute -top-2 -left-4 w-7 h-7 text-soft-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+            <svg class="animate-sparkle-delay absolute top-4 -right-5 w-5 h-5 text-dusty-rose-dark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+            <svg class="animate-sparkle absolute bottom-4 -left-6 w-4 h-4 text-sage-green" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+
+            <!-- Custom Golden Trophy SVG -->
+            <svg class="animate-float relative w-36 h-36 sm:w-40 sm:h-40 drop-shadow-[0_12px_20px_rgba(212,175,55,0.32)]" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Piala Trofi Ibu Terbaik Sedunia">
+              <defs>
+                <linearGradient id="goldMain" x1="40" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FCE8A6" />
+                  <stop offset="45%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#A67C1E" />
+                </linearGradient>
+                <linearGradient id="goldShine" x1="55" y1="28" x2="115" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="baseGrad" x1="50" y1="138" x2="130" y2="162" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6B4F4B" />
+                  <stop offset="100%" stop-color="#422F2C" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sage Laurel Wreath Behind Trophy -->
+              <g opacity="0.88" stroke="#8FA98F" stroke-width="2.5" stroke-linecap="round">
+                <path d="M44 128 C22 108, 18 70, 38 42" fill="none" />
+                <path d="M136 128 C158 108, 162 70, 142 42" fill="none" />
+              </g>
+              <g fill="#8FA98F" opacity="0.82">
+                <ellipse cx="26" cy="96" rx="8" ry="4" transform="rotate(-35 26 96)" />
+                <ellipse cx="24" cy="76" rx="8" ry="4" transform="rotate(-15 24 76)" />
+                <ellipse cx="30" cy="56" rx="7.5" ry="3.8" transform="rotate(12 30 56)" />
+                <ellipse cx="154" cy="96" rx="8" ry="4" transform="rotate(35 154 96)" />
+                <ellipse cx="156" cy="76" rx="8" ry="4" transform="rotate(15 156 76)" />
+                <ellipse cx="150" cy="56" rx="7.5" ry="3.8" transform="rotate(-12 150 56)" />
+              </g>
+
+              <!-- Trophy Handles -->
+              <path d="M55 44 C32 44, 30 78, 56 84" stroke="url(#goldMain)" stroke-width="8" stroke-linecap="round" fill="none" />
+              <path d="M125 44 C148 44, 150 78, 124 84" stroke="url(#goldMain)" stroke-width="8" stroke-linecap="round" fill="none" />
+
+              <!-- Cup Body -->
+              <path d="M52 34 H128 L122 76 C120 98, 107 110, 90 110 C73 110, 60 98, 58 76 L52 34 Z" fill="url(#goldMain)" />
+              <!-- Cup Rim -->
+              <rect x="48" y="28" width="84" height="10" rx="5" fill="#F6DC8C" stroke="#C79E2B" stroke-width="1.5" />
+              <!-- Specular highlight -->
+              <path d="M62 42 H74 L72 78 C71 91, 76 99, 82 103 C70 98, 63 87, 62 74 Z" fill="url(#goldShine)" />
+
+              <!-- Dusty Rose Heart Emblem on Cup -->
+              <path
+                d="M90 85 C90 85, 72 73.5, 72 62 C72 56, 76.5 52, 81.8 52 C85.4 52, 88.3 54, 90 56.8 C91.7 54, 94.6 52, 98.2 52 C103.5 52, 108 56, 108 62 C108 73.5, 90 85, 90 85 Z"
+                fill="#E8A0BF"
+                stroke="#FFF8F0"
+                stroke-width="2"
+              />
+
+              <!-- Stem -->
+              <rect x="82" y="108" width="16" height="24" rx="4" fill="url(#goldMain)" />
+              <ellipse cx="90" cy="132" rx="24" ry="7" fill="#E9C864" />
+
+              <!-- Pedestal Base -->
+              <rect x="54" y="136" width="72" height="24" rx="7" fill="url(#baseGrad)" />
+              <!-- Gold Plaque on Base -->
+              <rect x="66" y="143" width="48" height="10" rx="3" fill="#F2D478" />
+            </svg>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-soft-gold/20 border border-soft-gold/45 px-4 py-1 text-[14px] font-semibold text-gold-dark mb-2.5">
+            🏆 Trofi Ibu Terbaik Sedunia
+          </div>
+
+          <h2 class="font-serif text-[30px] sm:text-[34px] font-bold leading-tight text-warm-ink">
+            Selamat Hari Ibu, Bunda
+          </h2>
+        </div>
+
+        <!-- Main Letter Card -->
+        <article class="stationery-paper rounded-3xl border border-soft-gold/35 shadow-[0_14px_38px_rgba(96,62,72,0.10)] p-6 sm:p-8 relative overflow-hidden animate-card-in">
+          <!-- Decorative corner dots -->
+          <div class="flex items-center justify-center gap-2 mb-4 text-soft-gold" aria-hidden="true">
+            <span class="h-[1px] w-10 bg-soft-gold/40"></span>
+            <span class="text-sm">✿</span>
+            <span class="h-[1px] w-10 bg-soft-gold/40"></span>
+          </div>
+
+          <p id="mainLetterText" class="text-[17.5px] sm:text-[18px] leading-[1.85] text-warm-ink whitespace-pre-line font-normal"></p>
+
+          <div class="mt-5 pt-4 border-t border-soft-gold/20 flex items-center justify-between text-[14px] text-warm-muted">
+            <span class="font-serif italic text-dusty-rose-dark">Dengan cinta yang tak pernah habis</span>
+            <span aria-hidden="true">💐</span>
+          </div>
+        </article>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 flex flex-col gap-3">
+          <button
+            id="toAct3Btn"
+            type="button"
+            class="btn-shimmer w-full min-h-[56px] rounded-2xl px-6 py-3.5 text-white font-semibold text-[17px] tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Buka Hadiah Abadi untuk Bunda →</span>
+          </button>
+
+          <button
+            id="replayQuizBtn"
+            type="button"
+            class="w-full py-2.5 text-[15px] font-medium text-warm-muted hover:text-dusty-rose-dark transition-colors cursor-pointer"
+          >
+            Mainkan Kuis Lagi ↺
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BABAK 3: TOPLES PESAN KASIH SAYANG (Digital Jar of Notes)
+       ========================================================= -->
+  <section
+    id="act3"
+    class="act-section relative full-screen-act bg-cream overflow-hidden"
+  >
+    <!-- Ambient pastel glows -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-dusty-rose/20 blur-3xl"></div>
+      <div class="absolute bottom-24 -left-16 w-64 h-64 rounded-full bg-sage-green/20 blur-3xl"></div>
+      <div class="absolute bottom-28 -right-16 w-64 h-64 rounded-full bg-soft-gold/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md mx-auto px-5 act-top-pad pb-28 min-h-[100dvh] flex flex-col items-center justify-center text-center">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-sage-green/20 border border-sage-green/40 px-4 py-1 text-[13px] font-semibold uppercase tracking-wider text-sage-dark mb-3">
+        💌 Hadiah Abadi untuk Bunda
+      </span>
+
+      <h2 class="font-serif text-[29px] sm:text-[32px] font-bold leading-tight text-warm-ink">
+        Toples Pesan Kasih Sayang
+      </h2>
+
+      <p class="mt-2 text-[17px] text-warm-muted max-w-xs">
+        Ketuk toples untuk membuka pesan
+      </p>
+
+      <!-- Interactive Aesthetic Glass Jar -->
+      <div class="relative my-6 flex items-center justify-center">
+        <!-- Sparkle spawn anchor -->
+        <div id="jarSparkleLayer" class="pointer-events-none absolute inset-0 flex items-center justify-center z-20"></div>
+
+        <!-- Soft glow behind jar -->
+        <div class="pointer-events-none absolute w-56 h-56 rounded-full bg-soft-gold/20 blur-2xl"></div>
+
+        <button
+          id="jarButton"
+          type="button"
+          aria-label="Ketuk toples untuk membuka pesan kasih sayang"
+          class="relative z-10 group focus:outline-none focus-visible:ring-4 focus-visible:ring-dusty-rose/50 rounded-3xl p-2 cursor-pointer transition-transform active:scale-95"
+        >
+          <svg
+            id="jarSvg"
+            class="w-[228px] h-[278px] sm:w-[250px] sm:h-[304px] drop-shadow-[0_18px_30px_rgba(96,62,72,0.16)] transition-transform duration-300 group-hover:scale-[1.02]"
+            viewBox="0 0 260 320"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="glassBody" x1="40" y1="80" x2="220" y2="290" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+                <stop offset="45%" stop-color="#FFF8F0" stop-opacity="0.46" />
+                <stop offset="100%" stop-color="#F7DCE7" stop-opacity="0.56" />
+              </linearGradient>
+              <linearGradient id="lidWood" x1="72" y1="22" x2="188" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EAD292" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#B08926" />
+              </linearGradient>
+              <linearGradient id="glassHighlight" x1="58" y1="100" x2="86" y2="268" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12" />
+              </linearGradient>
+              <clipPath id="jarInteriorClip">
+                <path d="M78 78 H182 C196 84, 214 102, 214 128 V262 C214 282, 198 296, 178 296 H82 C62 296, 46 282, 46 262 V128 C46 102, 64 84, 78 78 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="130" cy="303" rx="78" ry="10" fill="#B8949E" opacity="0.22" />
+
+            <!-- Decorative Lid -->
+            <rect x="74" y="24" width="112" height="28" rx="10" fill="url(#lidWood)" stroke="#A37C1E" stroke-width="1.8" />
+            <line x1="88" y1="26" x2="88" y2="50" stroke="#FFF4CF" stroke-opacity="0.45" stroke-width="2" />
+            <line x1="172" y1="26" x2="172" y2="50" stroke="#8C6715" stroke-opacity="0.35" stroke-width="2" />
+
+            <!-- Jar Neck -->
+            <rect x="80" y="50" width="100" height="28" rx="6" fill="#FFFDF9" fill-opacity="0.78" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2" />
+
+            <!-- Glass Jar Back Layer -->
+            <path
+              d="M78 78 H182 C196 84, 214 102, 214 128 V262 C214 282, 198 296, 178 296 H82 C62 296, 46 282, 46 262 V128 C46 102, 64 84, 78 78 Z"
+              fill="url(#glassBody)"
+            />
+
+            <!-- Colorful Rolled Paper Scrolls Inside Jar -->
+            <g clip-path="url(#jarInteriorClip)">
+              <!-- Bottom row scrolls -->
+              <g transform="translate(68 258) rotate(-14)">
+                <rect x="-24" y="-12" width="48" height="24" rx="10" fill="#F2B6CF" stroke="#D484A7" stroke-width="1.4" />
+                <rect x="-4" y="-12" width="8" height="24" fill="#D4AF37" opacity="0.85" />
+              </g>
+              <g transform="translate(122 268) rotate(8)">
+                <rect x="-26" y="-12" width="52" height="24" rx="10" fill="#FCE7C8" stroke="#DEC094" stroke-width="1.4" />
+                <rect x="-4" y="-12" width="8" height="24" fill="#E8A0BF" />
+              </g>
+              <g transform="translate(178 258) rotate(18)">
+                <rect x="-25" y="-12" width="50" height="24" rx="10" fill="#B5CBB5" stroke="#8FA98F" stroke-width="1.4" />
+                <rect x="-4" y="-12" width="8" height="24" fill="#FFF8F0" />
+              </g>
+
+              <!-- Second row scrolls -->
+              <g transform="translate(92 232) rotate(16)">
+                <rect x="-25" y="-11" width="50" height="22" rx="10" fill="#FFF2C6" stroke="#DFC066" stroke-width="1.4" />
+                <rect x="-4" y="-11" width="8" height="22" fill="#8FA98F" />
+              </g>
+              <g transform="translate(154 234) rotate(-12)">
+                <rect x="-25" y="-11" width="50" height="22" rx="10" fill="#F7C7DA" stroke="#DE94B4" stroke-width="1.4" />
+                <rect x="-4" y="-11" width="8" height="22" fill="#D4AF37" />
+              </g>
+              <g transform="translate(66 212) rotate(26)">
+                <rect x="-22" y="-10" width="44" height="20" rx="9" fill="#C9DAC9" stroke="#8FA98F" stroke-width="1.4" />
+                <rect x="-3.5" y="-10" width="7" height="20" fill="#E8A0BF" />
+              </g>
+
+              <!-- Third row scrolls -->
+              <g transform="translate(124 204) rotate(-8)">
+                <rect x="-26" y="-11" width="52" height="22" rx="10" fill="#FAD2C3" stroke="#E0A58E" stroke-width="1.4" />
+                <rect x="-4" y="-11" width="8" height="22" fill="#FFF8F0" />
+              </g>
+              <g transform="translate(182 212) rotate(-24)">
+                <rect x="-23" y="-10" width="46" height="20" rx="9" fill="#FCEFC7" stroke="#DCBE6B" stroke-width="1.4" />
+                <rect x="-3.5" y="-10" width="7" height="20" fill="#E8A0BF" />
+              </g>
+
+              <!-- Fourth row scrolls -->
+              <g transform="translate(86 178) rotate(-18)">
+                <rect x="-24" y="-10.5" width="48" height="21" rx="9.5" fill="#E8A0BF" stroke="#CC7B9F" stroke-width="1.4" />
+                <rect x="-3.5" y="-10.5" width="7" height="21" fill="#FFF8F0" />
+              </g>
+              <g transform="translate(148 176) rotate(14)">
+                <rect x="-24" y="-10.5" width="48" height="21" rx="9.5" fill="#BBD0BB" stroke="#8FA98F" stroke-width="1.4" />
+                <rect x="-3.5" y="-10.5" width="7" height="21" fill="#D4AF37" />
+              </g>
+
+              <!-- Upper playful scrolls -->
+              <g transform="translate(118 148) rotate(7)">
+                <rect x="-23" y="-10" width="46" height="20" rx="9" fill="#FFF3D1" stroke="#DFC066" stroke-width="1.4" />
+                <rect x="-3.5" y="-10" width="7" height="20" fill="#E8A0BF" />
+              </g>
+              <g transform="translate(166 146) rotate(-20)">
+                <rect x="-20" y="-9.5" width="40" height="19" rx="9" fill="#F8C8DC" stroke="#D994B2" stroke-width="1.4" />
+                <rect x="-3" y="-9.5" width="6" height="19" fill="#8FA98F" />
+              </g>
+              <g transform="translate(86 142) rotate(22)">
+                <rect x="-20" y="-9.5" width="40" height="19" rx="9" fill="#FAD8CB" stroke="#DFAC98" stroke-width="1.4" />
+                <rect x="-3" y="-9.5" width="6" height="19" fill="#D4AF37" />
+              </g>
+
+              <!-- Tiny floating golden hearts inside -->
+              <circle cx="132" cy="118" r="3" fill="#D4AF37" opacity="0.6" />
+              <circle cx="98" cy="114" r="2.2" fill="#E8A0BF" opacity="0.7" />
+              <circle cx="164" cy="116" r="2.5" fill="#8FA98F" opacity="0.65" />
+            </g>
+
+            <!-- Glass Front Outline & Specular Reflections -->
+            <path
+              d="M78 78 H182 C196 84, 214 102, 214 128 V262 C214 282, 198 296, 178 296 H82 C62 296, 46 282, 46 262 V128 C46 102, 64 84, 78 78 Z"
+              stroke="#D4AF37"
+              stroke-opacity="0.58"
+              stroke-width="2.5"
+              fill="none"
+            />
+            <path
+              d="M62 126 C62 110, 70 98, 80 92 L78 258 C78 270, 84 278, 92 282 C72 280, 62 268, 62 252 Z"
+              fill="url(#glassHighlight)"
+              opacity="0.75"
+            />
+            <path
+              d="M198 134 V252"
+              stroke="#FFFFFF"
+              stroke-opacity="0.55"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+
+            <!-- Dusty Rose Silk Ribbon Around Neck -->
+            <rect x="76" y="61" width="108" height="13" rx="6" fill="#E8A0BF" stroke="#C57498" stroke-width="1.2" />
+            <!-- Ribbon Bow -->
+            <path d="M130 68 C114 55, 102 64, 108 75 C113 83, 124 76, 130 70 Z" fill="#DF8FB2" stroke="#C57498" stroke-width="1.2" />
+            <path d="M130 68 C146 55, 158 64, 152 75 C147 83, 136 76, 130 70 Z" fill="#DF8FB2" stroke="#C57498" stroke-width="1.2" />
+            <circle cx="130" cy="69" r="5.5" fill="#C97399" />
+
+            <!-- Hanging Tag with Heart -->
+            <line x1="130" y1="74" x2="130" y2="90" stroke="#D4AF37" stroke-width="1.6" />
+            <rect x="115" y="88" width="30" height="32" rx="8" fill="#FFF8F0" stroke="#D4AF37" stroke-width="1.5" />
+            <path
+              d="M130 112 C130 112, 121 106, 121 100.5 C121 97.5, 123.3 95.5, 126 95.5 C127.8 95.5, 129.2 96.5, 130 97.9 C130.8 96.5, 132.2 95.5, 134 95.5 C136.7 95.5, 139 97.5, 139 100.5 C139 106, 130 112, 130 112 Z"
+              fill="#E8A0BF"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Counter & Friendly CTA -->
+      <div class="flex flex-col items-center gap-3 w-full max-w-xs">
+        <div class="inline-flex items-center gap-2 rounded-full bg-cream-deep border border-soft-gold/30 px-4 py-1.5 text-[15px] font-medium text-warm-ink shadow-sm">
+          <span aria-hidden="true">✨</span>
+          <span id="jarCounterText">0 / 15 pesan telah dibuka</span>
+        </div>
+
+        <button
+          id="openNoteBtn"
+          type="button"
+          class="btn-shimmer w-full min-h-[54px] rounded-2xl px-6 py-3 text-white font-semibold text-[17px] tracking-wide cursor-pointer"
+        >
+          Ambil 1 Pesan untuk Bunda 💌
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL CARD: PESAN KASIH SAYANG (Babak 3)
+       ========================================================= -->
+  <div
+    id="noteModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center px-5 py-6 bg-warm-ink/45 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="noteModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card stationery-paper relative w-full max-w-md rounded-3xl border-2 border-soft-gold/40 shadow-2xl p-6 sm:p-7 text-center">
+      <!-- Wax Seal Heart Badge -->
+      <div class="mx-auto -mt-12 mb-3 w-14 h-14 rounded-full bg-gradient-to-br from-dusty-rose to-dusty-rose-dark border-4 border-cream shadow-lg flex items-center justify-center text-white text-xl" aria-hidden="true">
+        ♥
+      </div>
+
+      <span id="noteModalTitle" class="inline-block text-[13px] font-semibold uppercase tracking-widest text-gold-dark mb-3">
+        Pesan Kasih untuk Bunda
+      </span>
+
+      <div class="min-h-[112px] flex items-center justify-center px-1">
+        <p id="noteModalText" class="font-serif text-[21px] sm:text-[22px] leading-relaxed text-warm-ink font-medium"></p>
+      </div>
+
+      <p id="noteModalFooter" class="mt-3 text-[14px] text-warm-muted"></p>
+
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button
+          id="nextNoteBtn"
+          type="button"
+          class="w-full min-h-[52px] rounded-xl bg-dusty-rose-dark hover:bg-[#a24d72] active:scale-[0.98] text-white font-semibold text-[16.5px] px-5 py-3 shadow-md transition-all cursor-pointer"
+        >
+          Buka Pesan Lainnya ✨
+        </button>
+        <button
+          id="closeNoteBtn"
+          type="button"
+          class="w-full min-h-[48px] rounded-xl bg-cream-deep hover:bg-dusty-rose/15 active:scale-[0.98] text-warm-ink font-semibold text-[16px] px-5 py-2.5 border border-soft-gold/25 transition-all cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOTTOM NAVIGATION PILL (Muncul di Babak 3 & aktif seterusnya)
+       ========================================================= -->
+  <nav
+    id="bottomNav"
+    aria-label="Navigasi babak kejutan"
+    class="hidden fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[360px]"
+    style="bottom: max(12px, env(safe-area-inset-bottom));"
+  >
+    <div class="warm-glass rounded-full p-1.5 shadow-[0_10px_28px_rgba(96,62,72,0.18)] flex items-center justify-between gap-1">
+      <button
+        type="button"
+        data-nav="1"
+        class="nav-pill-btn flex-1 min-h-[44px] rounded-full px-2.5 py-2 text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap flex items-center justify-center gap-1 transition-all cursor-pointer"
+      >
+        <span aria-hidden="true">🌸</span>
+        <span>Taman Bunga</span>
+      </button>
+      <button
+        type="button"
+        data-nav="2"
+        class="nav-pill-btn shrink-0 min-h-[44px] rounded-full px-3 py-2 text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap flex items-center justify-center gap-1 transition-all cursor-pointer"
+      >
+        <span aria-hidden="true">🏆</span>
+        <span>Trofi</span>
+      </button>
+      <button
+        type="button"
+        data-nav="3"
+        class="nav-pill-btn flex-1 min-h-[44px] rounded-full px-2.5 py-2 text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap flex items-center justify-center gap-1 transition-all cursor-pointer"
+      >
+        <span aria-hidden="true">💌</span>
+        <span>Toples Pesan</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         DATA & KONTEN YANG MUDAH DIEDIT
+         ========================================================= */
+
+      const FLOWER_MESSAGES = [
+        "HAPPY MOTHER'S DAY BUNDA",
+        'Terima kasih yaa bunda atas segala hal yang sudah bunda lakukan dan usahakan untuk abang.',
+        'Terima kasih sudah menjadi tempat pulang ternyaman abang ya bunn.',
+        'Terima kasih juga atas doa dan support yang selalu bunda berikan untuk abang yaa bun.',
+        'Dan selalu sabar dalam menghadapi setiap fase pertumbuhan abang yaa bun hehehe, Love You Bunda.',
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          question: 'Siapa Chef Bintang 5 Nomor 1 di dunia?',
+          options: [
+            {
+              text: 'Bunda dong',
+              reply: 'Bener bangett, juara 1 di hati dan di perut dehh hehehee',
+            },
+            {
+              text: 'Jelas Bunda',
+              reply: 'Bener bangett, juara 1 di hati dan di perut dehh hehehee',
+            },
+            {
+              text: 'Siapa lagi kalo bukan Bunda',
+              reply: 'Bener bangett, juara 1 di hati dan di perut dehh hehehee',
+            },
+          ],
+        },
+        {
+          question: 'Yang bikin abang homesick selama sebulan ga pulang siapa ya?',
+          options: [
+            {
+              text: 'Ohh jelas, Bunda dong',
+              reply: 'Mestii dongg, siapaa lagii cobaa',
+            },
+            {
+              text: 'Kangen masakan & pelukan Bunda',
+              reply: 'Mestii dongg, siapaa lagii cobaa',
+            },
+            {
+              text: 'Bunda the best mother in the whole wide world',
+              reply: 'Mestii dongg, siapaa lagii cobaa',
+            },
+          ],
+        },
+        {
+          question: 'Kata-Kata Andalan yang selalu bunda ucapin ke abang apa?',
+          options: [
+            {
+              text: 'Jangan Begadang Bang',
+              reply: 'Pasti gasih itu, ahahahhahah Love you Bunda',
+            },
+            {
+              text: 'Fii amanillah, Hati2 yaa',
+              reply: 'Pasti gasih itu, ahahahhahah Love you Bunda',
+            },
+            {
+              text: 'Malem makan apa bang?',
+              reply: 'Pasti gasih itu, ahahahhahah Love you Bunda',
+            },
+          ],
+        },
+      ];
+
+      // EDIT SURAT DI SINI
+      const MAIN_LETTER =
+        "HAPPY MOTHER'S DAY, Bunda. Maaf ya bunda kalau abang belum bisa jadi anak yang sempurna atau kadang masih bikin Bunda khawatir, marah dan sedih :(. Terima kasih ya bunda sudah selalu ada untuk Abang, Rafa, Rasya. Terima kasih juga sudah selalu mendoakan kami bertiga, dan menjadi tempat pulang ternyaman bagi kami bertiga. Semoga Bunda panjang umur, sehat selalu, selamat dunia dan akhirat, dilancarkan dan dimudahkan segala urusannya, dilancarkan rezekinya, selalu dikelilingi oleh orang-orang baik, dan bahagia selalu ya bundaa. Sayang Bunda banyak-banyak. Happy mother's day to the best mom a boy could ever ask for, Love you Bunda ❤️";
+
+      // EDIT 15 PESAN DI SINI
+      const JAR_NOTES = [
+        'Bunda, jangan lupa minum air putih dan istirahat cukup hari ini ya.',
+        'Kalau Bunda lagi capek, nggak apa-apa banget buat istirahat sebentar. Bunda sudah hebat banget setiap hari.',
+        'Masakan Bunda itu selalu jadi comfort food nomor satu, nggak ada yang bisa gantiin.',
+        'Terima kasih sudah selalu sabar dengerin cerita dan keluh kesah abang.',
+        'Semoga setiap lelah Bunda dibalas dengan kebahagiaan dan keberkahan yang berlipat ganda.',
+        'Abang mungkin jarang bilang langsung, tapi abang bangga banget punya ibu seperti Bunda.',
+        'Pelukan dan doa Bunda itu obat paling ampuh tiap abang lagi ngerasa berat.',
+        'Bunda berhak bahagia setiap hari, bukan cuma di Hari Ibu saja.',
+        'Kalau lagi kangen, buka toples ini ya Bunda—abang selalu doain Bunda juga.',
+        'Terima kasih sudah jadi pengingat terbaik saat abang hampir lupa arah.',
+        'Senyum Bunda itu hal paling menenangkan yang pengen selalu abang lihat.',
+        'Semoga Allah selalu jaga kesehatan Bunda dan mudahkan semua urusan Bunda.',
+        'Kapan pun Bunda butuh teman ngobrol atau jalan santai, kabarin abang ya.',
+        'Di balik semua hal baik yang abang capai hari ini, pasti ada doa Bunda di belakangnya.',
+        'I love you, Bunda. Terima kasih sudah jadi Bunda terbaik di dunia.',
+      ];
+
+      /* =========================================================
+         AUDIO ENGINE — LOCAL MP3 BACKSOUND + ULTRA-SOFT SFX
+         Starts on the first user gesture (iOS & Android safe)
+         ========================================================= */
+      const SoundEngine = (() => {
+        const bgMusic = document.getElementById('bgMusic');
+        const TARGET_VOLUME = 0.2;
+        const FADE_DURATION_MS = 1600;
+
+        let ctx = null;
+        let masterGain = null;
+        let isMuted = false;
+        let isRunning = false;
+        let isStarting = false;
+        let userExplicitlyMuted = false;
+        let fadeFrameId = null;
+
+        function ensureSfxContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = isMuted ? 0.0001 : 0.07;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+
+        function stopFade() {
+          if (fadeFrameId !== null) {
+            cancelAnimationFrame(fadeFrameId);
+            fadeFrameId = null;
+          }
+        }
+
+        function fadeInMusic() {
+          stopFade();
+          if (!bgMusic) return;
+          try {
+            bgMusic.volume = 0;
+          } catch (_) {}
+
+          const startTime = performance.now();
+          function step(now) {
+            if (!isRunning || isMuted || bgMusic.paused) {
+              fadeFrameId = null;
+              return;
+            }
+            const progress = Math.min(1, (now - startTime) / FADE_DURATION_MS);
+            const eased = 1 - Math.pow(1 - progress, 2);
+            try {
+              bgMusic.volume = Math.min(TARGET_VOLUME, TARGET_VOLUME * eased);
+            } catch (_) {}
+
+            if (progress < 1) {
+              fadeFrameId = requestAnimationFrame(step);
+            } else {
+              fadeFrameId = null;
+            }
+          }
+          fadeFrameId = requestAnimationFrame(step);
+        }
+
+        function playTone(freq, duration = 1.4, volume = 0.14, type = 'sine', delay = 0) {
+          if (!ctx || !masterGain || isMuted) return;
+          const now = ctx.currentTime + delay;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.04);
+        }
+
+        function updateUI() {
+          const btn = document.getElementById('audioToggleBtn');
+          const iconMuted = document.getElementById('audioIconMuted');
+          const iconPlaying = document.getElementById('audioIconPlaying');
+          const label = document.getElementById('audioLabel');
+
+          const active = isRunning && !isMuted && bgMusic && !bgMusic.paused;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            iconMuted.classList.add('hidden');
+            iconPlaying.classList.remove('hidden');
+            iconPlaying.classList.add('flex', 'audio-playing');
+            label.textContent = 'Musik';
+          } else {
+            iconMuted.classList.remove('hidden');
+            iconPlaying.classList.add('hidden');
+            iconPlaying.classList.remove('flex', 'audio-playing');
+            label.textContent = 'Suara';
+          }
+        }
+
+        function startMusicPlayback() {
+          if (!bgMusic || isStarting) return;
+          isMuted = false;
+          isRunning = true;
+          isStarting = true;
+
+          if (ensureSfxContext() && masterGain) {
+            masterGain.gain.cancelScheduledValues(ctx.currentTime);
+            masterGain.gain.setTargetAtTime(0.07, ctx.currentTime, 0.06);
+          }
+
+          try {
+            bgMusic.volume = 0;
+          } catch (_) {}
+
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                isStarting = false;
+                if (!isMuted && isRunning) {
+                  fadeInMusic();
+                }
+                updateUI();
+              })
+              .catch(() => {
+                // Autoplay still locked; keep ready for the next user tap
+                isStarting = false;
+                isRunning = false;
+                stopFade();
+                updateUI();
+              });
+          } else {
+            isStarting = false;
+            fadeInMusic();
+            updateUI();
+          }
+        }
+
+        function startOnFirstGesture() {
+          if (userExplicitlyMuted || isStarting) return;
+          if (isRunning && bgMusic && !bgMusic.paused) return;
+          startMusicPlayback();
+        }
+
+        function toggle() {
+          if (!bgMusic) return;
+
+          if (isRunning && !isMuted && (!bgMusic.paused || isStarting)) {
+            // Pause music
+            isMuted = true;
+            isRunning = false;
+            isStarting = false;
+            userExplicitlyMuted = true;
+            stopFade();
+            bgMusic.pause();
+            if (ctx && masterGain) {
+              masterGain.gain.cancelScheduledValues(ctx.currentTime);
+              masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
+            }
+            updateUI();
+          } else {
+            // Play / resume music with gentle fade-in
+            userExplicitlyMuted = false;
+            startMusicPlayback();
+          }
+        }
+
+        if (bgMusic) {
+          bgMusic.addEventListener('play', updateUI);
+          bgMusic.addEventListener('pause', updateUI);
+        }
+
+        // Ultra-soft ascending flower bloom chime
+        function playFlowerChime(index) {
+          if (!isRunning || isMuted || !ctx) return;
+          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          const base = scale[index % scale.length];
+          playTone(base, 1.1, 0.16, 'sine', 0);
+        }
+
+        // Ultra-soft quiz sparkle chime
+        function playSweetChord() {
+          if (!isRunning || isMuted || !ctx) return;
+          [523.25, 659.25, 783.99].forEach((f, i) => {
+            playTone(f, 0.9, 0.11, 'sine', i * 0.05);
+          });
+        }
+
+        // Ultra-soft celebratory chime for trophy
+        function playTrophyFanfare() {
+          if (!isRunning || isMuted || !ctx) return;
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            playTone(f, 1.2, 0.12, 'sine', i * 0.07);
+          });
+        }
+
+        // Ultra-soft jar glass chime
+        function playJarChime() {
+          if (!isRunning || isMuted || !ctx) return;
+          playTone(783.99, 1.0, 0.12, 'sine', 0);
+          playTone(1046.5, 1.1, 0.1, 'sine', 0.07);
+        }
+
+        return {
+          startOnFirstGesture,
+          toggle,
+          playFlowerChime,
+          playSweetChord,
+          playTrophyFanfare,
+          playJarChime,
+          updateUI,
+        };
+      })();
+
+      /* =========================================================
+         STATE & ACT NAVIGATION
+         ========================================================= */
+      let currentAct = 1;
+      let hasCompletedQuiz = false;
+      let hasUnlockedNav = false;
+
+      const actEls = {
+        1: document.getElementById('act1'),
+        2: document.getElementById('act2'),
+        3: document.getElementById('act3'),
+      };
+
+      const bottomNavEl = document.getElementById('bottomNav');
+      const gardenBottomArea = document.getElementById('gardenBottomArea');
+
+      function updateNavPills() {
+        if (!hasUnlockedNav) return;
+        bottomNavEl.classList.remove('hidden');
+
+        // Keep Babak 1 bottom card safely above the nav pill
+        gardenBottomArea.style.paddingBottom = 'calc(80px + env(safe-area-inset-bottom))';
+
+        document.querySelectorAll('.nav-pill-btn').forEach((btn) => {
+          const target = Number(btn.getAttribute('data-nav'));
+          if (target === currentAct) {
+            btn.classList.add('bg-dusty-rose-dark', 'text-white', 'shadow-sm');
+            btn.classList.remove('text-warm-ink', 'hover:bg-dusty-rose/15');
+          } else {
+            btn.classList.remove('bg-dusty-rose-dark', 'text-white', 'shadow-sm');
+            btn.classList.add('text-warm-ink', 'hover:bg-dusty-rose/15');
+          }
+        });
+      }
+
+      function switchAct(nextAct) {
+        if (nextAct === currentAct) return;
+        const prevEl = actEls[currentAct];
+        const nextEl = actEls[nextAct];
+
+        prevEl.classList.remove('is-active');
+
+        window.setTimeout(() => {
+          prevEl.classList.remove('is-visible');
+          nextEl.classList.add('is-visible');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+
+          currentAct = nextAct;
+
+          if (nextAct === 1) {
+            GardenApp.resume();
+          } else {
+            GardenApp.pause();
+          }
+
+          if (nextAct === 2) {
+            if (hasCompletedQuiz) {
+              QuizApp.showTrophy(false);
+            } else {
+              QuizApp.showQuiz();
+            }
+          }
+
+          if (nextAct === 3) {
+            hasUnlockedNav = true;
+          }
+
+          updateNavPills();
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              nextEl.classList.add('is-active');
+            });
+          });
+        }, 360);
+      }
+
+      document.querySelectorAll('.nav-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundEngine.startOnFirstGesture();
+          const target = Number(btn.getAttribute('data-nav'));
+          switchAct(target);
+        });
+      });
+
+      /* =========================================================
+         BABAK 1: INTERACTIVE BLOOMING GARDEN (HTML5 Canvas)
+         ========================================================= */
+      const GardenApp = (() => {
+        const canvas = document.getElementById('gardenCanvas');
+        const ctx = canvas.getContext('2d');
+        const progressText = document.getElementById('gardenProgressText');
+        const progressDots = document.getElementById('gardenProgressDots').children;
+        const tapHint = document.getElementById('gardenTapHint');
+        const msgCard = document.getElementById('flowerMessageCard');
+        const msgStep = document.getElementById('flowerMessageStep');
+        const msgText = document.getElementById('flowerMessageText');
+        const toAct2Btn = document.getElementById('toAct2Btn');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let animFrameId = null;
+        let isRunning = true;
+
+        const flowers = [];
+        const particles = [];
+        const ripples = [];
+        const fireflies = [];
+
+        let plantedCount = 0;
+
+        // 5 Distinct High-Contrast Pastel Floral Palettes
+        const PALETTES = [
+          {
+            // Dusty Rose Peony
+            outer: '#E8A0BF',
+            outerEdge: '#FCE4EE',
+            inner: '#C96A93',
+            core: '#FFF0B8',
+            stamen: '#D4AF37',
+            glow: 'rgba(232, 160, 191, 0.42)',
+            petals: 8,
+            innerPetals: 6,
+            shape: 'round',
+          },
+          {
+            // Golden Cream Camellia
+            outer: '#F2CA6B',
+            outerEdge: '#FFF7DF',
+            inner: '#D49E2A',
+            core: '#FFFBF0',
+            stamen: '#B87620',
+            glow: 'rgba(242, 202, 107, 0.42)',
+            petals: 10,
+            innerPetals: 7,
+            shape: 'pointed',
+          },
+          {
+            // Warm Peach Blossom
+            outer: '#F0A194',
+            outerEdge: '#FFECE8',
+            inner: '#D16C5D',
+            core: '#FFE9A3',
+            stamen: '#C98924',
+            glow: 'rgba(240, 161, 148, 0.4)',
+            petals: 7,
+            innerPetals: 5,
+            shape: 'round',
+          },
+          {
+            // Lavender-Rose Magnolia
+            outer: '#CFA0CF',
+            outerEdge: '#F7EBF8',
+            inner: '#9B629E',
+            core: '#FFF3BD',
+            stamen: '#D4AF37',
+            glow: 'rgba(207, 160, 207, 0.42)',
+            petals: 9,
+            innerPetals: 6,
+            shape: 'pointed',
+          },
+          {
+            // Deep Blush Sakura-Rose
+            outer: '#EB8DA8',
+            outerEdge: '#FFF0F5',
+            inner: '#B85474',
+            core: '#FFE89E',
+            stamen: '#D4AF37',
+            glow: 'rgba(235, 141, 168, 0.44)',
+            petals: 8,
+            innerPetals: 6,
+            shape: 'round',
+          },
+        ];
+
+        function initFireflies() {
+          fireflies.length = 0;
+          for (let i = 0; i < 24; i++) {
+            fireflies.push({
+              rx: Math.random(),
+              ry: 0.08 + Math.random() * 0.78,
+              r: 1.4 + Math.random() * 2.4,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.0008 + Math.random() * 0.0014,
+              driftX: (Math.random() - 0.5) * 0.00004,
+              driftY: -0.00002 - Math.random() * 0.00004,
+            });
+          }
+        }
+
+        function resize() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function easeOutBack(t) {
+          const c1 = 1.45;
+          const c3 = c1 + 1;
+          return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+        }
+
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function spawnFlower(clientX, clientY) {
+          // Keep blooms nicely inside visible canvas margins
+          const marginX = Math.min(54, width * 0.12);
+          const minY = Math.max(135, height * 0.22);
+          const maxY = height - (plantedCount >= 4 ? 225 : 175);
+
+          const x = Math.max(marginX, Math.min(width - marginX, clientX));
+          const y = Math.max(minY, Math.min(Math.max(minY + 40, maxY), clientY));
+
+          const palette = PALETTES[flowers.length % PALETTES.length];
+          const baseRadius = Math.min(60, Math.max(44, width * 0.125));
+
+          const flower = {
+            rx: x / width,
+            ry: y / height,
+            radius: baseRadius * (0.92 + Math.random() * 0.18),
+            palette,
+            bornAt: performance.now(),
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.0014 + Math.random() * 0.0007,
+            rotation: Math.random() * Math.PI * 2,
+            stemCurve: (Math.random() - 0.5) * 34,
+          };
+
+          flowers.push(flower);
+          plantedCount++;
+
+          // Light ripple at touch point
+          ripples.push({
+            rx: x / width,
+            ry: y / height,
+            bornAt: performance.now(),
+            color: palette.outer,
+          });
+
+          // Sparkling light particles
+          const particleColors = ['#FFF8F0', '#F5D87B', '#D4AF37', palette.outer, palette.outerEdge];
+          for (let i = 0; i < 28; i++) {
+            const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
+            const speed = 0.8 + Math.random() * 2.6;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 0.65,
+              size: 2.2 + Math.random() * 3.8,
+              alpha: 1,
+              decay: 0.011 + Math.random() * 0.011,
+              color: particleColors[i % particleColors.length],
+              isStar: i % 4 === 0,
+            });
+          }
+
+          // Sound chime
+          SoundEngine.playFlowerChime(plantedCount - 1);
+
+          // Update UI progress & floating card for first 5 flowers
+          if (plantedCount === 1) {
+            tapHint.style.opacity = '0';
+          }
+
+          if (plantedCount <= 5) {
+            progressText.textContent = `${plantedCount} / 5 bunga mekar`;
+            for (let i = 0; i < 5; i++) {
+              if (i < plantedCount) {
+                progressDots[i].classList.remove('bg-dusty-rose/30');
+                progressDots[i].classList.add('bg-dusty-rose-dark', 'scale-110');
+              }
+            }
+
+            // Show floating message card with smooth re-trigger animation
+            msgStep.textContent = `Bunga ${plantedCount} dari 5`;
+            msgText.textContent = FLOWER_MESSAGES[plantedCount - 1];
+            msgCard.classList.remove('hidden', 'animate-card-in');
+            void msgCard.offsetWidth;
+            msgCard.classList.add('animate-card-in');
+
+            if (plantedCount === 5) {
+              window.setTimeout(() => {
+                toAct2Btn.classList.remove('hidden');
+                toAct2Btn.classList.add('animate-card-in');
+              }, 620);
+            }
+          }
+        }
+
+        function drawSkyAndHills(now) {
+          // Serene pastel dusk sunset sky
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+          skyGrad.addColorStop(0, '#E3CEDB');    // Soft lavender rose
+          skyGrad.addColorStop(0.28, '#F2D5DF'); // Pastel dusty rose
+          skyGrad.addColorStop(0.6, '#FCE5D6');  // Warm apricot peach
+          skyGrad.addColorStop(1, '#FFF8F0');    // Soft warm cream
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Warm setting sun glow near upper-center horizon
+          const sunX = width * 0.5;
+          const sunY = height * 0.56;
+          const sunGrad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(width, height) * 0.55);
+          sunGrad.addColorStop(0, 'rgba(255, 246, 214, 0.72)');
+          sunGrad.addColorStop(0.45, 'rgba(247, 216, 189, 0.28)');
+          sunGrad.addColorStop(1, 'rgba(255, 248, 240, 0)');
+          ctx.fillStyle = sunGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Soft rolling twilight hills in sage green at bottom
+          ctx.save();
+          // Back hill
+          ctx.beginPath();
+          ctx.moveTo(0, height * 0.84);
+          ctx.quadraticCurveTo(width * 0.28, height * 0.76, width * 0.62, height * 0.83);
+          ctx.quadraticCurveTo(width * 0.84, height * 0.87, width, height * 0.8);
+          ctx.lineTo(width, height);
+          ctx.lineTo(0, height);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(167, 189, 165, 0.45)';
+          ctx.fill();
+
+          // Front hill
+          ctx.beginPath();
+          ctx.moveTo(0, height * 0.88);
+          ctx.quadraticCurveTo(width * 0.35, height * 0.83, width * 0.7, height * 0.89);
+          ctx.quadraticCurveTo(width * 0.88, height * 0.92, width, height * 0.86);
+          ctx.lineTo(width, height);
+          ctx.lineTo(0, height);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(143, 169, 143, 0.52)';
+          ctx.fill();
+          ctx.restore();
+
+          // Ambient gentle fireflies
+          for (let i = 0; i < fireflies.length; i++) {
+            const f = fireflies[i];
+            f.rx = (f.rx + f.driftX + 1) % 1;
+            f.ry += f.driftY;
+            if (f.ry < 0.05) f.ry = 0.86;
+
+            const twinkle = 0.3 + 0.55 * (0.5 + 0.5 * Math.sin(now * f.speed + f.phase));
+            const fx = f.rx * width;
+            const fy = f.ry * height;
+
+            ctx.beginPath();
+            ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 245, 210, ${twinkle.toFixed(2)})`;
+            ctx.fill();
+          }
+        }
+
+        function drawPetal(length, widthFactor, shape) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          if (shape === 'pointed') {
+            ctx.bezierCurveTo(
+              -length * widthFactor,
+              -length * 0.35,
+              -length * (widthFactor * 0.85),
+              -length * 0.82,
+              0,
+              -length
+            );
+            ctx.bezierCurveTo(
+              length * (widthFactor * 0.85),
+              -length * 0.82,
+              length * widthFactor,
+              -length * 0.35,
+              0,
+              0
+            );
+          } else {
+            ctx.bezierCurveTo(
+              -length * widthFactor,
+              -length * 0.25,
+              -length * (widthFactor * 1.1),
+              -length * 0.95,
+              0,
+              -length
+            );
+            ctx.bezierCurveTo(
+              length * (widthFactor * 1.1),
+              -length * 0.95,
+              length * widthFactor,
+              -length * 0.25,
+              0,
+              0
+            );
+          }
+          ctx.closePath();
+        }
+
+        function drawFlower(flower, now) {
+          const elapsed = now - flower.bornAt;
+          const stemProgress = Math.min(1, elapsed / 420);
+          const bloomProgress = Math.max(0, Math.min(1, (elapsed - 140) / 880));
+
+          const stemEase = easeOutCubic(stemProgress);
+          const bloomScale = bloomProgress > 0 ? easeOutBack(bloomProgress) : 0;
+
+          const sway = Math.sin(now * flower.swaySpeed + flower.swayPhase) * 4.5 * Math.min(1, elapsed / 1200);
+          const baseX = flower.rx * width;
+          const baseY = flower.ry * height;
+          const headX = baseX + sway;
+          const headY = baseY;
+
+          // 1. Stem growing up toward bloom
+          const stemBottomY = Math.min(height + 16, baseY + Math.max(120, height - baseY));
+          const currentTopY = stemBottomY - (stemBottomY - headY) * stemEase;
+          const ctrlX = baseX + flower.stemCurve;
+          const ctrlY = (stemBottomY + headY) * 0.52;
+
+          ctx.save();
+          const stemGrad = ctx.createLinearGradient(baseX, stemBottomY, headX, headY);
+          stemGrad.addColorStop(0, 'rgba(95, 125, 95, 0.35)');
+          stemGrad.addColorStop(0.5, 'rgba(116, 148, 116, 0.82)');
+          stemGrad.addColorStop(1, '#6E8F6E');
+          ctx.strokeStyle = stemGrad;
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(baseX, stemBottomY);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, headX, currentTopY);
+          ctx.stroke();
+
+          // 2. Two graceful sage-green leaves emerging below the blossom
+          if (stemProgress > 0.55) {
+            const leafT = easeOutCubic((stemProgress - 0.55) / 0.45);
+            const leafY = headY + flower.radius * 0.85;
+            const leafX = headX + flower.stemCurve * 0.14;
+
+            [-1, 1].forEach((dir) => {
+              ctx.save();
+              ctx.translate(leafX, leafY + (dir === 1 ? 12 : 0));
+              ctx.rotate(dir * (0.68 + sway * 0.01));
+              ctx.scale(leafT, leafT);
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.quadraticCurveTo(dir * 16, -12, dir * 32, -4);
+              ctx.quadraticCurveTo(dir * 15, 11, 0, 0);
+              ctx.fillStyle = dir === 1 ? '#7D9B7D' : '#8FA98F';
+              ctx.fill();
+              ctx.restore();
+            });
+          }
+          ctx.restore();
+
+          if (bloomScale <= 0.01) return;
+
+          // 3. Blossom Head
+          const r = flower.radius * bloomScale;
+          const pal = flower.palette;
+
+          ctx.save();
+          ctx.translate(headX, headY);
+          ctx.rotate(flower.rotation + sway * 0.012);
+
+          // Soft halo behind flower for strong visual contrast against sky
+          const glowGrad = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 1.45);
+          glowGrad.addColorStop(0, pal.glow);
+          glowGrad.addColorStop(1, 'rgba(255, 248, 240, 0)');
+          ctx.fillStyle = glowGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Outer petals layer
+          for (let i = 0; i < pal.petals; i++) {
+            ctx.save();
+            ctx.rotate((Math.PI * 2 * i) / pal.petals);
+            drawPetal(r, 0.48, pal.shape);
+
+            const pGrad = ctx.createLinearGradient(0, 0, 0, -r);
+            pGrad.addColorStop(0, pal.inner);
+            pGrad.addColorStop(0.55, pal.outer);
+            pGrad.addColorStop(1, pal.outerEdge);
+
+            ctx.fillStyle = pGrad;
+            ctx.shadowColor = 'rgba(72, 42, 54, 0.14)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 2;
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Inner layered petals
+          const innerR = r * 0.64;
+          for (let i = 0; i < pal.innerPetals; i++) {
+            ctx.save();
+            ctx.rotate((Math.PI * 2 * i) / pal.innerPetals + Math.PI / pal.petals);
+            drawPetal(innerR, 0.52, pal.shape);
+
+            const iGrad = ctx.createLinearGradient(0, 0, 0, -innerR);
+            iGrad.addColorStop(0, pal.inner);
+            iGrad.addColorStop(0.7, pal.outer);
+            iGrad.addColorStop(1, '#FFFDF9');
+
+            ctx.fillStyle = iGrad;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Golden flower core
+          const coreR = r * 0.24;
+          const coreGrad = ctx.createRadialGradient(-coreR * 0.25, -coreR * 0.25, 1, 0, 0, coreR);
+          coreGrad.addColorStop(0, '#FFFDF2');
+          coreGrad.addColorStop(0.55, pal.core);
+          coreGrad.addColorStop(1, pal.stamen);
+          ctx.beginPath();
+          ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+          ctx.fillStyle = coreGrad;
+          ctx.fill();
+
+          // Tiny golden pollen dots
+          for (let i = 0; i < 7; i++) {
+            const a = (Math.PI * 2 * i) / 7;
+            const px = Math.cos(a) * coreR * 0.62;
+            const py = Math.sin(a) * coreR * 0.62;
+            ctx.beginPath();
+            ctx.arc(px, py, Math.max(1.4, r * 0.032), 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFDF5';
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        function drawRipplesAndParticles(now) {
+          // Ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            const progress = (now - rp.bornAt) / 720;
+            if (progress >= 1) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            const radius = 14 + easeOutCubic(progress) * 76;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(rp.rx * width, rp.ry * height, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - progress) * 0.55})`;
+            ctx.lineWidth = 2.2 * (1 - progress * 0.5);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Particles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.vy -= 0.015;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.translate(p.x, p.y);
+
+            if (p.isStar) {
+              ctx.beginPath();
+              const s = p.size * 1.4;
+              ctx.moveTo(0, -s);
+              ctx.quadraticCurveTo(0, 0, s, 0);
+              ctx.quadraticCurveTo(0, 0, 0, s);
+              ctx.quadraticCurveTo(0, 0, -s, 0);
+              ctx.quadraticCurveTo(0, 0, 0, -s);
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+
+        function loop(now) {
+          if (!isRunning) return;
+          drawSkyAndHills(now);
+          for (let i = 0; i < flowers.length; i++) {
+            drawFlower(flowers[i], now);
+          }
+          drawRipplesAndParticles(now);
+          animFrameId = requestAnimationFrame(loop);
+        }
+
+        function handleCanvasPointerDown(e) {
+          if (currentAct !== 1) return;
+          SoundEngine.startOnFirstGesture();
+          const rect = canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          spawnFlower(x, y);
+        }
+
+        function init() {
+          resize();
+          initFireflies();
+          window.addEventListener('resize', resize);
+          canvas.addEventListener('pointerdown', handleCanvasPointerDown);
+          toAct2Btn.addEventListener('click', () => {
+            SoundEngine.startOnFirstGesture();
+            SoundEngine.playSweetChord();
+            switchAct(2);
+          });
+          animFrameId = requestAnimationFrame(loop);
+        }
+
+        function pause() {
+          isRunning = false;
+          if (animFrameId) {
+            cancelAnimationFrame(animFrameId);
+            animFrameId = null;
+          }
+        }
+
+        function resume() {
+          if (isRunning) return;
+          isRunning = true;
+          resize();
+          animFrameId = requestAnimationFrame(loop);
+        }
+
+        return { init, pause, resume };
+      })();
+
+      /* =========================================================
+         BABAK 2: KUIS HANGAT & TROFI IBU TERBAIK
+         ========================================================= */
+      const QuizApp = (() => {
+        const quizView = document.getElementById('quizView');
+        const trophyView = document.getElementById('trophyView');
+        const progressLabel = document.getElementById('quizProgressLabel');
+        const progressBar = document.getElementById('quizProgressBar');
+        const questionText = document.getElementById('quizQuestionText');
+        const optionsContainer = document.getElementById('quizOptionsContainer');
+        const feedbackBox = document.getElementById('quizFeedbackBox');
+        const feedbackText = document.getElementById('quizFeedbackText');
+        const nextBtn = document.getElementById('quizNextBtn');
+        const mainLetterEl = document.getElementById('mainLetterText');
+        const toAct3Btn = document.getElementById('toAct3Btn');
+        const replayQuizBtn = document.getElementById('replayQuizBtn');
+
+        let currentQIndex = 0;
+
+        function launchConfetti() {
+          if (typeof window.confetti !== 'function') return;
+          const colors = ['#E8A0BF', '#D4AF37', '#8FA98F', '#FFF8F0', '#F4C2D7'];
+
+          window.confetti({
+            particleCount: 70,
+            spread: 75,
+            origin: { y: 0.62 },
+            colors,
+          });
+
+          window.setTimeout(() => {
+            window.confetti({
+              particleCount: 45,
+              angle: 60,
+              spread: 60,
+              origin: { x: 0.08, y: 0.68 },
+              colors,
+            });
+            window.confetti({
+              particleCount: 45,
+              angle: 120,
+              spread: 60,
+              origin: { x: 0.92, y: 0.68 },
+              colors,
+            });
+          }, 260);
+        }
+
+        function renderQuestion() {
+          const q = QUIZ_QUESTIONS[currentQIndex];
+          const total = QUIZ_QUESTIONS.length;
+
+          progressLabel.textContent = `Pertanyaan ${currentQIndex + 1} dari ${total}`;
+          progressBar.style.width = `${((currentQIndex + 1) / total) * 100}%`;
+          questionText.textContent = q.question;
+
+          feedbackBox.classList.add('hidden');
+          optionsContainer.innerHTML = '';
+
+          q.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className =
+              'quiz-option w-full min-h-[56px] rounded-2xl bg-white/90 hover:bg-dusty-rose/10 border-2 border-soft-gold/25 px-5 py-3.5 text-left text-[17px] font-semibold text-warm-ink shadow-sm flex items-center justify-between gap-3 cursor-pointer';
+            btn.innerHTML = `
+              <span>${opt.text}</span>
+              <span class="option-indicator shrink-0 w-6 h-6 rounded-full border-2 border-dusty-rose/45 flex items-center justify-center text-xs text-white transition-colors"></span>
+            `;
+
+            btn.addEventListener('click', () => {
+              SoundEngine.startOnFirstGesture();
+              SoundEngine.playSweetChord();
+
+              // Style selected & lock options
+              const allBtns = optionsContainer.querySelectorAll('button');
+              allBtns.forEach((b) => {
+                b.disabled = true;
+                b.classList.remove('cursor-pointer', 'hover:bg-dusty-rose/10');
+                if (b === btn) {
+                  b.classList.add('bg-dusty-rose/20', 'border-dusty-rose-dark', 'shadow-md');
+                  const ind = b.querySelector('.option-indicator');
+                  ind.classList.remove('border-dusty-rose/45');
+                  ind.classList.add('bg-dusty-rose-dark', 'border-dusty-rose-dark');
+                  ind.textContent = '♥';
+                } else {
+                  b.classList.add('opacity-55');
+                }
+              });
+
+              feedbackText.textContent = opt.reply;
+              nextBtn.textContent =
+                currentQIndex < QUIZ_QUESTIONS.length - 1
+                  ? 'Pertanyaan Berikutnya →'
+                  : 'Lihat Trofi & Surat untuk Bunda 🏆';
+              feedbackBox.classList.remove('hidden');
+            });
+
+            optionsContainer.appendChild(btn);
+          });
+        }
+
+        function showQuiz() {
+          currentQIndex = 0;
+          trophyView.classList.add('hidden');
+          quizView.classList.remove('hidden');
+          renderQuestion();
+        }
+
+        function showTrophy(withFanfare = true) {
+          hasCompletedQuiz = true;
+          quizView.classList.add('hidden');
+          trophyView.classList.remove('hidden');
+          mainLetterEl.textContent = MAIN_LETTER;
+
+          if (withFanfare) {
+            SoundEngine.playTrophyFanfare();
+            launchConfetti();
+          }
+        }
+
+        function init() {
+          mainLetterEl.textContent = MAIN_LETTER;
+
+          nextBtn.addEventListener('click', () => {
+            SoundEngine.startOnFirstGesture();
+            if (currentQIndex < QUIZ_QUESTIONS.length - 1) {
+              currentQIndex++;
+              renderQuestion();
+            } else {
+              showTrophy(true);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+
+          toAct3Btn.addEventListener('click', () => {
+            SoundEngine.startOnFirstGesture();
+            SoundEngine.playJarChime();
+            switchAct(3);
+          });
+
+          replayQuizBtn.addEventListener('click', () => {
+            SoundEngine.startOnFirstGesture();
+            showQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+          renderQuestion();
+        }
+
+        return { init, showQuiz, showTrophy };
+      })();
+
+      /* =========================================================
+         BABAK 3: TOPLES PESAN KASIH SAYANG (Digital Jar of Notes)
+         Non-repeating shuffled deck across all 15 messages
+         ========================================================= */
+      const JarApp = (() => {
+        const jarButton = document.getElementById('jarButton');
+        const jarSvg = document.getElementById('jarSvg');
+        const jarSparkleLayer = document.getElementById('jarSparkleLayer');
+        const jarCounterText = document.getElementById('jarCounterText');
+        const openNoteBtn = document.getElementById('openNoteBtn');
+
+        const noteModal = document.getElementById('noteModal');
+        const noteModalTitle = document.getElementById('noteModalTitle');
+        const noteModalText = document.getElementById('noteModalText');
+        const noteModalFooter = document.getElementById('noteModalFooter');
+        const nextNoteBtn = document.getElementById('nextNoteBtn');
+        const closeNoteBtn = document.getElementById('closeNoteBtn');
+
+        let shuffledDeck = [];
+        let lastDrawnIndex = -1;
+        let openedInCycle = 0;
+        let isWiggling = false;
+
+        function buildShuffledDeck() {
+          const indices = JAR_NOTES.map((_, i) => i);
+          // Fisher-Yates shuffle
+          for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+          }
+          // Ensure first item of new cycle doesn't immediately repeat the very last read note
+          if (indices.length > 1 && indices[indices.length - 1] === lastDrawnIndex) {
+            [indices[0], indices[indices.length - 1]] = [indices[indices.length - 1], indices[0]];
+          }
+          shuffledDeck = indices;
+          openedInCycle = 0;
+        }
+
+        function drawNextNote() {
+          if (shuffledDeck.length === 0) {
+            buildShuffledDeck();
+          }
+          const noteIndex = shuffledDeck.pop();
+          lastDrawnIndex = noteIndex;
+          openedInCycle++;
+
+          jarCounterText.textContent = `${openedInCycle} / ${JAR_NOTES.length} pesan telah dibuka`;
+          return {
+            index: noteIndex,
+            text: JAR_NOTES[noteIndex],
+            count: openedInCycle,
+          };
+        }
+
+        function spawnJarSparkles() {
+          const symbols = ['✨', '🌸', '💛', '💌', '✦'];
+          for (let i = 0; i < 8; i++) {
+            const el = document.createElement('span');
+            el.className = 'jar-spark text-lg';
+            el.textContent = symbols[i % symbols.length];
+            const tx = (Math.random() - 0.5) * 150;
+            const ty = -55 - Math.random() * 85;
+            el.style.setProperty('--tx', `${tx}px`);
+            el.style.setProperty('--ty', `${ty}px`);
+            jarSparkleLayer.appendChild(el);
+            window.setTimeout(() => el.remove(), 820);
+          }
+        }
+
+        function showNoteModal(note) {
+          noteModalTitle.textContent = `Pesan Kasih #${note.count} dari ${JAR_NOTES.length}`;
+          noteModalText.textContent = `“${note.text}”`;
+          noteModalFooter.textContent =
+            note.count === JAR_NOTES.length
+              ? 'Semua 15 pesan sudah terbaca! Ketuk lagi kapan saja untuk mengacak ulang ya, Bunda 💛'
+              : 'Simpan hangat di hati ya, Bunda.';
+
+          noteModal.classList.add('is-open');
+          noteModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeNoteModal() {
+          noteModal.classList.remove('is-open');
+          noteModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function triggerJarPull() {
+          SoundEngine.startOnFirstGesture();
+          if (isWiggling) return;
+          isWiggling = true;
+
+          SoundEngine.playJarChime();
+          spawnJarSparkles();
+
+          jarSvg.classList.remove('jar-wiggling');
+          void jarSvg.offsetWidth;
+          jarSvg.classList.add('jar-wiggling');
+
+          window.setTimeout(() => {
+            const note = drawNextNote();
+            showNoteModal(note);
+            isWiggling = false;
+          }, 420);
+        }
+
+        function init() {
+          buildShuffledDeck();
+
+          jarButton.addEventListener('click', triggerJarPull);
+          openNoteBtn.addEventListener('click', triggerJarPull);
+
+          nextNoteBtn.addEventListener('click', () => {
+            SoundEngine.startOnFirstGesture();
+            SoundEngine.playJarChime();
+            const note = drawNextNote();
+            // Subtle pop refresh
+            noteModalText.style.opacity = '0';
+            window.setTimeout(() => {
+              showNoteModal(note);
+              noteModalText.style.transition = 'opacity 0.28s ease';
+              noteModalText.style.opacity = '1';
+            }, 140);
+          });
+
+          closeNoteBtn.addEventListener('click', closeNoteModal);
+
+          noteModal.addEventListener('click', (e) => {
+            if (e.target === noteModal) {
+              closeNoteModal();
+            }
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && noteModal.classList.contains('is-open')) {
+              closeNoteModal();
+            }
+          });
+        }
+
+        return { init };
+      })();
+
+      /* =========================================================
+         INITIALIZATION
+         ========================================================= */
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      audioToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.toggle();
+      });
+
+      // Ensure background music starts on the very first touch/click anywhere on screen
+      function handleFirstScreenGesture(e) {
+        if (audioToggleBtn.contains(e.target)) return;
+        SoundEngine.startOnFirstGesture();
+      }
+      document.addEventListener('pointerdown', handleFirstScreenGesture, { passive: true });
+      document.addEventListener('click', handleFirstScreenGesture, { passive: true });
+
+      SoundEngine.updateUI();
+      GardenApp.init();
+      QuizApp.init();
+      JarApp.init();
+    })();
+  </script>
+</body>
+</html>
